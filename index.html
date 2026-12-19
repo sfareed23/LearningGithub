@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentForge Academy | Agentic AI Engineering & Training Platform</title>
+  <meta name="description" content="Master Agentic AI from First Principles to Multi-Agent Swarms. Hands-on interactive training for building autonomous LLM agents.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#07090E',
+              surface: '#0E131F',
+              card: '#141B2D',
+              border: '#232D42',
+              cyan: '#06B6D4',
+              emerald: '#10B981',
+              violet: '#8B5CF6'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#07090E] text-slate-100 min-h-screen flex flex-col neural-grid selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('curriculum')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-violet-600 flex items-center justify-center p-0.5 shadow-lg shadow-cyan-500/20">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+            <i data-lucide="brain-circuit" class="w-5 h-5 text-cyan-400 agent-pulse"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-base tracking-tight text-white">AgentForge</span>
+            <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">2026 ACADEMY</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-400 block -mt-1">Autonomous Systems Engineering</span>
+        </div>
+      </div>
+
+      <!-- Desktop Nav Tabs -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button data-tab-target="curriculum" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-cyan-400 border-b-2 border-cyan-400 bg-cyan-500/10 flex items-center gap-2 transition-all">
+          <i data-lucide="book-open" class="w-4 h-4"></i> Curriculum
+        </button>
+        <button data-tab-target="sandbox" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 border-b-2 border-transparent hover:text-white flex items-center gap-2 transition-all">
+          <i data-lucide="play-circle" class="w-4 h-4"></i> Agent Sandbox
+        </button>
+        <button data-tab-target="swarm" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 border-b-2 border-transparent hover:text-white flex items-center gap-2 transition-all">
+          <i data-lucide="users" class="w-4 h-4"></i> Swarm Studio
+        </button>
+        <button data-tab-target="tools" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 border-b-2 border-transparent hover:text-white flex items-center gap-2 transition-all">
+          <i data-lucide="wrench" class="w-4 h-4"></i> Tool Lab
+        </button>
+        <button data-tab-target="architecture" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 border-b-2 border-transparent hover:text-white flex items-center gap-2 transition-all">
+          <i data-lucide="layers" class="w-4 h-4"></i> Architecture
+        </button>
+        <button data-tab-target="quiz" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 border-b-2 border-transparent hover:text-white flex items-center gap-2 transition-all">
+          <i data-lucide="award" class="w-4 h-4"></i> Certification
+        </button>
+      </nav>
+
+      <!-- Right User Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Audio Synth Toggle -->
+        <button id="audio-toggle-btn" title="Toggle Sound Feedback" class="p-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-cyan-400 transition-all">
+          <i data-lucide="volume-2" class="w-4 h-4 text-cyan-400"></i>
+        </button>
+
+        <!-- User Progress Pill -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="w-2 h-2 rounded-full bg-emerald-400 agent-pulse"></div>
+          <div class="text-left">
+            <div class="text-[10px] font-mono text-slate-400" id="user-level-display">Autonomous Initiate</div>
+            <div class="text-xs font-mono font-bold text-amber-400" id="user-xp-display">150 XP</div>
+          </div>
+        </div>
+
+        <!-- Certificate Quick Button -->
+        <button onclick="switchTab('certificate')" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-xs font-bold transition-all">
+          <i data-lucide="scroll" class="w-3.5 h-3.5"></i> Certificate
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-800 bg-slate-950 px-4 py-3 space-y-2">
+      <button data-tab-target="curriculum" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-cyan-400 bg-cyan-500/10 flex items-center gap-2">
+        <i data-lucide="book-open" class="w-4 h-4"></i> Curriculum
+      </button>
+      <button data-tab-target="sandbox" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-2">
+        <i data-lucide="play-circle" class="w-4 h-4"></i> Live Sandbox
+      </button>
+      <button data-tab-target="swarm" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-2">
+        <i data-lucide="users" class="w-4 h-4"></i> Swarm Studio
+      </button>
+      <button data-tab-target="tools" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-2">
+        <i data-lucide="wrench" class="w-4 h-4"></i> Tool Lab
+      </button>
+      <button data-tab-target="architecture" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-2">
+        <i data-lucide="layers" class="w-4 h-4"></i> Architecture
+      </button>
+      <button data-tab-target="quiz" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-2">
+        <i data-lucide="award" class="w-4 h-4"></i> Certification
+      </button>
+      <button data-tab-target="certificate" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-2">
+        <i data-lucide="scroll" class="w-4 h-4"></i> View Certificate
+      </button>
+    </div>
+  </header>
+
+  <!-- Global Progress Tracker Bar -->
+  <div class="w-full bg-slate-900/60 border-b border-slate-800/40 py-2 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-3">
+        <span class="text-slate-400 font-medium">Training Roadmap Progress:</span>
+        <div class="w-36 h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700/50">
+          <div id="user-progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 16%;"></div>
+        </div>
+        <span id="completed-modules-count" class="font-mono text-cyan-400 font-bold">1 / 6</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px] text-slate-400 font-mono">
+        <span class="flex items-center gap-1"><i data-lucide="check" class="w-3 h-3 text-emerald-400"></i> ReAct Loop Active</span>
+        <span class="flex items-center gap-1"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i> Strict JSON Schema</span>
+        <span class="flex items-center gap-1"><i data-lucide="shield" class="w-3 h-3 text-violet-400"></i> HITL Guardrails</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: CURRICULUM & TRACKS -->
+    <!-- ========================================== -->
+    <div id="tab-curriculum" class="tab-panel">
+      <!-- Hero Section -->
+      <section class="mb-12 relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900/90 to-[#0A0E1A]/90 p-8 sm:p-12 glow-cyan">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 mb-6">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            2026 Production Agentic AI Curriculum
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+            Master Autonomous Agents <br>
+            <span class="bg-gradient-to-r from-cyan-400 via-emerald-300 to-violet-400 bg-clip-text text-transparent">
+              From First Principles to Multi-Agent Swarms
+            </span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-8">
+            An interactive, hands-on training platform for software engineers building autonomous LLM agents. 
+            Master the ReAct loop, schema-constrained tool execution, long-term episodic memory, self-correcting reflexion, and collaborative multi-agent swarms.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <button onclick="document.getElementById('curriculum-grid').scrollIntoView({behavior: 'smooth'})" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-lg shadow-cyan-500/20">
+              <i data-lucide="book-marked" class="w-4 h-4"></i> Start Learning Tracks
+            </button>
+            <button onclick="switchTab('sandbox')" class="px-6 py-3 rounded-xl border border-slate-700 bg-slate-900/80 hover:bg-slate-800 hover:border-cyan-400/50 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+              <i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i> Open Live Agent Sandbox
+            </button>
+            <button onclick="switchTab('swarm')" class="px-6 py-3 rounded-xl border border-slate-700 bg-slate-900/80 hover:bg-slate-800 hover:border-violet-400/50 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+              <i data-lucide="network" class="w-4 h-4 text-violet-400"></i> Test Swarm Consensus
+            </button>
+          </div>
+        </div>
+
+        <!-- Highlight Metric Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-slate-800/80">
+          <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
+            <div class="text-2xl font-black font-mono text-cyan-400">6 Tracks</div>
+            <div class="text-xs text-slate-400">Comprehensive Modules</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
+            <div class="text-2xl font-black font-mono text-emerald-400">100%</div>
+            <div class="text-xs text-slate-400">Hands-on Execution</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
+            <div class="text-2xl font-black font-mono text-violet-400">4 Swarms</div>
+            <div class="text-xs text-slate-400">Multi-Agent Debates</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
+            <div class="text-2xl font-black font-mono text-amber-400">2,300+ XP</div>
+            <div class="text-xs text-slate-400">Accredited Certification</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Header -->
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="text-2xl font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-cyan-400"></i>
+            Architectural Curriculum Tracks
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">Complete each module, review production code examples, and pass the knowledge checks.</p>
+        </div>
+        <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-3 py-1.5 rounded-xl border border-cyan-500/30 hidden sm:inline-block">
+          Interactive Lessons with Python Traces
+        </span>
+      </div>
+
+      <!-- Curriculum Grid -->
+      <div id="curriculum-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically injected via data.js and app.js -->
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: LIVE AGENT SANDBOX -->
+    <!-- ========================================== -->
+    <div id="tab-sandbox" class="tab-panel hidden">
+      <div class="mb-8">
+        <h2 class="text-2xl font-extrabold text-white flex items-center gap-2">
+          <i data-lucide="cpu" class="w-6 h-6 text-cyan-400"></i>
+          Interactive Agent Sandbox & Execution Trace Inspector
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">
+          Configure an autonomous agent, dispatch a high-stakes objective, and monitor its real-time <strong>Thought → Action → Observation</strong> reasoning loop.
+        </p>
+      </div>
+
+      <!-- Sandbox Workspace (2 columns) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Agent Configuration Panel (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-card rounded-2xl p-6 border border-slate-800">
+            <h3 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+              <i data-lucide="sliders" class="w-4 h-4 text-cyan-400"></i>
+              Agent Configuration
+            </h3>
+
+            <!-- Preset Scenario Selector -->
+            <div class="mb-4">
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Preset Scenario</label>
+              <select id="sandbox-scenario-select" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-cyan-400">
+                <option value="financial">Financial Anomaly & SEC 10-K Audit (ReAct)</option>
+                <option value="devops">Kubernetes Incident Remediation & Patching (Plan-and-Solve)</option>
+                <option value="research">Deep Academic Literature Synthesis (Reflexion)</option>
+                <option value="custom">Custom Autonomous Goal</option>
+              </select>
+            </div>
+
+            <!-- Goal Prompt -->
+            <div class="mb-4">
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Objective / Target Goal</label>
+              <textarea id="sandbox-goal-input" rows="3" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-cyan-400 font-mono leading-relaxed" placeholder="Enter objective for the autonomous agent..."></textarea>
+            </div>
+
+            <!-- Architecture & Model Selection -->
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Architecture</label>
+                <select class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200">
+                  <option>ReAct (Reason + Act)</option>
+                  <option>Plan-and-Solve</option>
+                  <option>Reflexion (Self-Critique)</option>
+                  <option>Tree-of-Thoughts (MCTS)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Core Foundation LLM</label>
+                <select class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200">
+                  <option>Gemini 2.0 Flash</option>
+                  <option>Claude 3.5 Sonnet</option>
+                  <option>GPT-4o</option>
+                  <option>Llama 3.3 70B</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Tool Belt Checkboxes -->
+            <div class="mb-6">
+              <label class="block text-xs font-semibold text-slate-300 mb-2">Equipped Tool Belt</label>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-300 cursor-pointer hover:border-slate-700">
+                  <input type="checkbox" checked class="rounded border-slate-700 text-cyan-500 focus:ring-0">
+                  <span class="font-mono text-[11px]">sec_edgar_search</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-300 cursor-pointer hover:border-slate-700">
+                  <input type="checkbox" checked class="rounded border-slate-700 text-cyan-500 focus:ring-0">
+                  <span class="font-mono text-[11px]">python_repl</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-300 cursor-pointer hover:border-slate-700">
+                  <input type="checkbox" checked class="rounded border-slate-700 text-cyan-500 focus:ring-0">
+                  <span class="font-mono text-[11px]">erp_sql_query</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-300 cursor-pointer hover:border-slate-700">
+                  <input type="checkbox" checked class="rounded border-slate-700 text-cyan-500 focus:ring-0">
+                  <span class="font-mono text-[11px]">risk_evaluator</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2">
+              <button id="sandbox-run-btn" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-cyan-500/20 text-xs">
+                <i data-lucide="play" class="w-4 h-4"></i> Run Autonomous Agent
+              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="sandbox-step-btn" class="py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                  <i data-lucide="skip-forward" class="w-3.5 h-3.5 text-cyan-400"></i> Step Forward
+                </button>
+                <button id="sandbox-reset-btn" class="py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-slate-400"></i> Reset
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Live Telemetry Card -->
+          <div class="glass-card rounded-2xl p-6 border border-slate-800">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center justify-between">
+              <span>Runtime Telemetry</span>
+              <span class="flex items-center gap-1 text-[10px] text-emerald-400"><i data-lucide="activity" class="w-3 h-3"></i> STREAMING</span>
+            </h3>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                <span class="text-slate-500 block text-[10px]">Progress / Step</span>
+                <span id="telemetry-steps" class="font-mono font-bold text-white text-base">0 / 0</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                <span class="text-slate-500 block text-[10px]">Token Ingestion</span>
+                <span id="telemetry-tokens" class="font-mono font-bold text-cyan-400 text-base">0</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                <span class="text-slate-500 block text-[10px]">Tool Invocations</span>
+                <span id="telemetry-tools" class="font-mono font-bold text-amber-400 text-base">0</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                <span class="text-slate-500 block text-[10px]">Execution Latency</span>
+                <span id="telemetry-time" class="font-mono font-bold text-emerald-400 text-base">0.0s</span>
+              </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Est. API Cost:</span>
+              <span id="telemetry-cost" class="text-slate-200 font-bold">$0.0000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Real-Time Execution Trace (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="glass-card rounded-2xl p-6 border border-slate-800 flex flex-col h-[700px]">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-cyan-400 agent-pulse"></span>
+                <h3 class="text-sm font-bold text-white">Agent Execution Scratchpad</h3>
+              </div>
+              <span class="text-[10px] font-mono text-slate-400">State: Observation ⇄ Action Loop</span>
+            </div>
+
+            <!-- Scrollable Timeline -->
+            <div id="sandbox-trace-timeline" class="flex-1 overflow-y-auto pr-2 space-y-3">
+              <!-- Dynamically populated steps -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: SWARM STUDIO (MULTI-AGENT) -->
+    <!-- ========================================== -->
+    <div id="tab-swarm" class="tab-panel hidden">
+      <div class="mb-8">
+        <h2 class="text-2xl font-extrabold text-white flex items-center gap-2">
+          <i data-lucide="network" class="w-6 h-6 text-violet-400"></i>
+          Multi-Agent Swarm Studio: Collaborative Consensus Debate
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">
+          Watch specialized agent roles (Coordinator, Architect, Safety Critic, Synthesizer) pass structured messages, critique architectural vulnerabilities, and converge on consensus.
+        </p>
+      </div>
+
+      <!-- Swarm Topology Visualizer & Chat -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Agent Topology Network (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-card rounded-2xl p-6 border border-slate-800">
+            <h3 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+              <i data-lucide="share-2" class="w-4 h-4 text-violet-400"></i>
+              Swarm Topology (Decentralized Peer Network)
+            </h3>
+
+            <!-- Agent Nodes List -->
+            <div class="space-y-3 mb-6" id="swarm-nodes-list">
+              <div class="swarm-node p-3.5 rounded-xl border border-blue-500/30 bg-blue-950/20 flex items-center justify-between transition-all" data-agent-id="coord">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl">👑</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Coordinator Agent</div>
+                    <div class="text-[10px] text-blue-300 font-mono">Task Orchestration & Delegation</div>
+                  </div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+              </div>
+
+              <div class="swarm-node p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between transition-all" data-agent-id="arch">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl">📐</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">System Architect Agent</div>
+                    <div class="text-[10px] text-emerald-300 font-mono">RAG & Pipeline Design</div>
+                  </div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+
+              <div class="swarm-node p-3.5 rounded-xl border border-rose-500/30 bg-rose-950/20 flex items-center justify-between transition-all" data-agent-id="critic">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl">🛡️</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Safety & Compliance Critic</div>
+                    <div class="text-[10px] text-rose-300 font-mono">Adversarial Auditing & Vulnerability Review</div>
+                  </div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+              </div>
+
+              <div class="swarm-node p-3.5 rounded-xl border border-violet-500/30 bg-violet-950/20 flex items-center justify-between transition-all" data-agent-id="synth">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl">⚡</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Synthesis Engine</div>
+                    <div class="text-[10px] text-violet-300 font-mono">Consensus Arbiter & Output Delivery</div>
+                  </div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+              </div>
+            </div>
+
+            <!-- Swarm Action Controls -->
+            <div class="space-y-2">
+              <button id="swarm-run-btn" class="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-violet-600/20 text-xs">
+                <i data-lucide="play" class="w-4 h-4"></i> Start Swarm Debate
+              </button>
+              <button id="swarm-reset-btn" class="w-full py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Clear Transcript
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Message Stream (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="glass-card rounded-2xl p-6 border border-slate-800 flex flex-col h-[650px]">
+            <div class="pb-3 border-b border-slate-800 mb-3">
+              <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider mb-1">Active Swarm Objective</div>
+              <p id="swarm-task-text" class="text-xs font-semibold text-slate-200"></p>
+            </div>
+
+            <!-- Chat Stream -->
+            <div id="swarm-chat-container" class="flex-1 overflow-y-auto pr-2 space-y-3">
+              <div class="text-center py-16 text-slate-500 text-xs">
+                Click <strong class="text-violet-400">Start Swarm Debate</strong> to trigger real-time agent cross-examination.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: TOOL LAB & SCHEMA WORKBENCH -->
+    <!-- ========================================== -->
+    <div id="tab-tools" class="tab-panel hidden">
+      <div class="mb-8">
+        <h2 class="text-2xl font-extrabold text-white flex items-center gap-2">
+          <i data-lucide="wrench" class="w-6 h-6 text-cyan-400"></i>
+          Tool Calling & JSON Schema Workbench
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">
+          Learn how LLMs transform fuzzy human language into structured API calls through schema validation, parameter typing, and runtime safety constraints.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Schema Inspector (6 cols) -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="glass-card rounded-2xl p-6 border border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <i data-lucide="code" class="w-4 h-4 text-cyan-400"></i>
+                Function Definition Schema
+              </h3>
+              <select id="tool-schema-select" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200">
+                <option value="web_search">web_search</option>
+                <option value="python_interpreter">python_interpreter</option>
+                <option value="sql_database_query">sql_database_query</option>
+              </select>
+            </div>
+            <pre id="tool-schema-viewer" class="bg-black/70 p-4 rounded-xl text-xs font-mono text-cyan-300 border border-slate-800 h-96 overflow-y-auto"></pre>
+          </div>
+        </div>
+
+        <!-- Right: Test Simulator (6 cols) -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="glass-card rounded-2xl p-6 border border-slate-800">
+            <h3 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+              <i data-lucide="play" class="w-4 h-4 text-emerald-400"></i>
+              Test Parameter Extraction
+            </h3>
+
+            <div class="mb-4">
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">User Natural Language Request</label>
+              <textarea id="tool-prompt-input" rows="3" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 font-mono" placeholder="e.g., Search recent breakthroughs in autonomous agents published this week...">Find recent benchmarks comparing MCTS vs Chain-of-Thought in reasoning LLMs.</textarea>
+            </div>
+
+            <button id="tool-test-btn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20 mb-6">
+              <i data-lucide="play" class="w-4 h-4"></i> Test Function Calling Extraction
+            </button>
+
+            <!-- Output Container -->
+            <div id="tool-execution-output" class="hidden"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: ARCHITECTURE 4 PILLARS -->
+    <!-- ========================================== -->
+    <div id="tab-architecture" class="tab-panel hidden">
+      <div class="mb-8">
+        <h2 class="text-2xl font-extrabold text-white flex items-center gap-2">
+          <i data-lucide="layers" class="w-6 h-6 text-cyan-400"></i>
+          The 4 Core Pillars of Autonomous Agentic Architecture
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">
+          Deconstruct how high-performance autonomous systems coordinate perception, cognition, memory retention, and tool actuation.
+        </p>
+      </div>
+
+      <div id="architecture-pillars-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Dynamically injected via data.js and app.js -->
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 6: CERTIFICATION QUIZ ARENA -->
+    <!-- ========================================== -->
+    <div id="tab-quiz" class="tab-panel hidden">
+      <div class="mb-8">
+        <h2 class="text-2xl font-extrabold text-white flex items-center gap-2">
+          <i data-lucide="award" class="w-6 h-6 text-amber-400"></i>
+          Agentic AI Certification & Knowledge Arena
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">
+          Test your mastery of foundational agentic concepts, tool security, tiered memory, and swarm consensus to earn your accredited certificate.
+        </p>
+      </div>
+
+      <div class="max-w-3xl mx-auto" id="arena-question-container">
+        <!-- Injected via app.js -->
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 7: CERTIFICATE VIEW -->
+    <!-- ========================================== -->
+    <div id="tab-certificate" class="tab-panel hidden">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <!-- Controls Bar -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl glass-card border border-slate-800">
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <label class="text-xs font-semibold text-slate-300 whitespace-nowrap">Recipient Name:</label>
+            <input type="text" id="cert-student-name-input" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400 w-full sm:w-64 font-bold" placeholder="Your Name">
+          </div>
+          <button onclick="printCertificate()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all shadow-lg shadow-cyan-500/20 whitespace-nowrap">
+            <i data-lucide="printer" class="w-4 h-4"></i> Print / Save PDF Certificate
+          </button>
+        </div>
+
+        <!-- Certificate Document Frame -->
+        <div id="certificate-view" class="p-8 sm:p-12 rounded-3xl bg-slate-950 border-4 border-cyan-500/40 relative overflow-hidden shadow-2xl glow-cyan text-center">
+          <div class="absolute inset-0 neural-grid opacity-30"></div>
+          <div class="relative z-10">
+            <!-- Seal -->
+            <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-500 to-violet-600 p-1 mx-auto mb-6 shadow-xl shadow-cyan-500/30">
+              <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center">
+                <i data-lucide="brain-circuit" class="w-10 h-10 text-cyan-400"></i>
+              </div>
+            </div>
+
+            <div class="text-xs font-mono tracking-widest text-cyan-400 uppercase mb-2">AgentForge Academy of Autonomous Systems</div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-white uppercase tracking-wider mb-2">Certificate of Competency</h1>
+            <p class="text-xs sm:text-sm text-slate-400 mb-8">This official credential certifies that</p>
+
+            <div class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-emerald-300 to-violet-400 mb-6 font-serif italic" id="cert-display-name">
+              AI Engineer
+            </div>
+
+            <p class="max-w-xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed mb-8">
+              Has successfully mastered autonomous agent design principles: <strong>ReAct loops, schema-driven tool execution, tiered memory systems, self-correcting reflexion, and multi-agent swarm consensus architectures.</strong>
+            </p>
+
+            <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800 max-w-lg mx-auto text-xs text-left">
+              <div>
+                <span class="text-slate-500 block text-[10px]">ISSUED DATE</span>
+                <span id="cert-display-date" class="font-mono text-slate-300">September 25, 2026</span>
+              </div>
+              <div>
+                <span class="text-slate-500 block text-[10px]">VERIFICATION ID</span>
+                <span id="cert-display-id" class="font-mono text-cyan-400">CERT-AGY-2026-F98A</span>
+              </div>
+              <div>
+                <span class="text-slate-500 block text-[10px]">ACCREDITATION</span>
+                <span class="font-mono text-emerald-400">VERIFIED STATUS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- LESSON DRAWER / MODAL -->
+  <!-- ========================================== -->
+  <div id="lesson-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-[#0B0F19] border border-slate-800 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl glow-cyan animate-fade-in">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+        <div>
+          <span id="lesson-modal-badge" class="text-xs font-mono text-amber-400 flex items-center gap-1.5 font-bold mb-1"></span>
+          <h2 id="lesson-modal-title" class="text-lg font-bold text-white"></h2>
+        </div>
+        <button onclick="closeLessonModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition-all">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-6 overflow-y-auto flex-1 lesson-body">
+        <div id="lesson-modal-content"></div>
+        <div id="lesson-modal-quiz"></div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-slate-800 bg-slate-900/60 flex items-center justify-between">
+        <button onclick="closeLessonModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">
+          Close Lesson
+        </button>
+        <button onclick="closeLessonModal()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-cyan-500/20">
+          <i data-lucide="check" class="w-4 h-4"></i> Complete & Continue
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-8 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <i data-lucide="brain-circuit" class="w-4 h-4 text-cyan-400"></i>
+        <span class="text-slate-400 font-semibold">AgentForge Academy</span>
+        <span>— The Premier Hands-On Training Ground for Autonomous AI Engineers</span>
+      </div>
+      <div class="flex items-center gap-6 font-mono text-[11px]">
+        <span class="text-emerald-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400 agent-pulse"></span> Local Server Live</span>
+        <span>Port: 8080</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
